@@ -14,14 +14,20 @@ body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Aria
 .sumer-ui-icon{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.23em;flex-shrink:0;pointer-events:none}
 .ico .sumer-ui-icon,.icon .sumer-ui-icon{width:23px;height:23px;vertical-align:middle}
 </style>
+<style>
+/* Consistent visual typography and icons */
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif!important}
+button .sumer-ui-icon{width:1.15em;height:1.15em;margin-inline-end:.3em;vertical-align:-.2em}
+h1 .sumer-ui-icon,h2 .sumer-ui-icon,h3 .sumer-ui-icon{margin-inline-end:.25em;vertical-align:-.18em}
+</style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div><div class="brand">𒀭 مطعم سومر</div><h1 style="margin:8px 0 4px">الإعدادات</h1><div class="muted">إعدادات نظام الحضور والانصراف</div></div></header>
+<header class="top"><div><div class="brand">𒀭 مطعم سومر</div><h1 style="margin:8px 0 4px"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg> الإعدادات</h1><div class="muted">إعدادات نظام الحضور والانصراف</div></div></header>
 
 <div class="grid">
 <section class="card">
-<h2>إعدادات النظام</h2><div class="muted">إعدادات ثابتة حسب نظام المطعم</div>
+<h2><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg> إعدادات النظام</h2><div class="muted">إعدادات ثابتة حسب نظام المطعم</div>
 <div class="field"><label>المنطقة الزمنية</label><input class="input" value="Asia/Baghdad — العراق" readonly></div>
 <div class="field"><label>العملة</label><input class="input" value="الدينار العراقي — د.ع" readonly></div>
 <div class="field"><label>جهاز الحضور</label><input class="input" value="جهاز واحد" readonly></div>
@@ -29,22 +35,22 @@ body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Aria
 </section>
 
 <section class="card">
-<h2>الحضور والانصراف</h2><div class="muted">قواعد احتساب الدوام</div>
+<h2><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> الحضور والانصراف</h2><div class="muted">قواعد احتساب الدوام</div>
 <div class="row"><div><b>الإغلاق التلقائي</b><div class="muted">إغلاق الدوام عند نهاية دوام الموظف</div></div><label class="switch"><input id="auto" type="checkbox" checked><span class="slider"></span></label></div>
 <div class="row"><div><b>منع احتساب ما بعد الدوام</b><div class="muted">لا يُحتسب أجر بعد نهاية الدوام المحدد</div></div><label class="switch"><input id="cap" type="checkbox" checked><span class="slider"></span></label></div>
 <div class="row"><div><b>جهاز واحد للحضور</b><div class="muted">الحضور يتم من جهاز المطعم</div></div><label class="switch"><input id="device" type="checkbox" checked><span class="slider"></span></label></div>
 </section>
 
 <section class="card">
-<h2>إعدادات افتراضية للدوام</h2><div class="muted">تُستخدم كقيم افتراضية عند إضافة موظف جديد</div>
+<h2><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> إعدادات افتراضية للدوام</h2><div class="muted">تُستخدم كقيم افتراضية عند إضافة موظف جديد</div>
 <div class="field"><label>بداية الدوام</label><input id="start" class="input" type="time" value="07:00"></div>
 <div class="field"><label>نهاية الدوام</label><input id="end" class="input" type="time" value="15:00"></div>
 <div class="field"><label>أجر الساعة الافتراضي — د.ع</label><input id="rate" class="input" type="number" min="0" value="2500"></div>
-<div class="actions"><button class="btn" onclick="save()">حفظ الإعدادات</button><button class="btn secondary" onclick="resetDefaults()">استعادة الافتراضي</button></div>
+<div class="actions"><button class="btn" onclick="save()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg> حفظ الإعدادات</button><button class="btn secondary" onclick="resetDefaults()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 3M19 15a8 8 0 0 1-13 4l-2-3"/></svg> استعادة الافتراضي</button></div>
 </section>
 
 <section class="card">
-<h2>حالة النظام</h2>
+<h2><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> حالة النظام</h2>
 <div class="row"><div><b>Supabase</b><div class="muted">قاعدة بيانات النظام</div></div><span style="color:var(--green)">● متصل</span></div>
 <div class="row"><div><b>توقيت العراق</b><div class="muted" id="clock">--:--:--</div></div><span style="color:var(--green)">● فعال</span></div>
 <div class="row"><div><b>العملة</b><div class="muted">الدينار العراقي</div></div><span class="gold">د.ع</span></div>
