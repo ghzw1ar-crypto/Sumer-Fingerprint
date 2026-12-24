@@ -171,7 +171,7 @@ function render(){
       <span>${Number(x.hourly_rate||0).toLocaleString()} د.ع</span>
       <span><span class="badge">${x.is_active?"فعال":"غير فعال"}</span>
       <button class="action" onclick="editEmployee('${x.id}')"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg> تعديل</button>
-      <button class="action" style="border-color:#7b3030;color:#ff8585" onclick="removeEmployee('${x.id}')">${x.is_active?'<svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg> حذف':'<svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 3M19 15a8 8 0 0 1-13 4l-2-3"/></svg> تفعيل'}</button></span>
+      <button class="action" style="border-color:#7b3030;color:#ff8585" onclick="removeEmployee('${x.id}')">${x.is_active?'<svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg> تعطيل':'<svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 3M19 15a8 8 0 0 1-13 4l-2-3"/></svg> تفعيل'}</button></span>
     </div>`).join("")||'<div style="padding:30px;color:#9ba7b4">لا توجد نتائج</div>';
   document.getElementById("total").textContent=data.length;
   document.getElementById("active").textContent=data.filter(x=>x.is_active).length;
@@ -350,16 +350,10 @@ async function removeEmployee(id){
     }catch(e){alert("تعذر تفعيل الموظف: "+e.message)}
     return;
   }
-  if(!confirm("هل تريد حذف/تعطيل الموظف «"+x.full_name+"»؟"))return;
+  if(!confirm("هل تريد تعطيل الموظف «"+x.full_name+"» مع حفظ جميع سجلاته؟"))return;
   try{
-    const history=await api("attendance?employee_id=eq."+encodeURIComponent(id)+"&select=id&limit=1");
-    if(Array.isArray(history)&&history.length){
-      await api("employees?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({is_active:false,updated_at:new Date().toISOString()})});
-      await load();toast("لديه سجل حضور — تم تعطيله وحفظ سجلاته ✓");return;
-    }
-    if(!confirm("لا توجد سجلات حضور لهذا الموظف. هل تريد حذفه نهائياً؟"))return;
-    await api("employees?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=minimal"}});
-    await load();toast("تم حذف الموظف نهائياً ✓");
+    await api("employees?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({is_active:false,updated_at:new Date().toISOString()})});
+    await load();toast("تم تعطيل الموظف وحفظ سجلاته ✓");
   }catch(e){alert("تعذر تنفيذ العملية: "+e.message)}
 }
 
