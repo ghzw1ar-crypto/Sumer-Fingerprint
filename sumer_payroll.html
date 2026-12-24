@@ -66,10 +66,11 @@ async function api(path){
  const t=await r.text();let d=t?JSON.parse(t):[];
  if(!r.ok)throw Error(d.message||t||("HTTP "+r.status));return d;
 }
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function iraqDate(){
   return new Intl.DateTimeFormat("en-CA",{
     timeZone:"Asia/Baghdad",year:"numeric",month:"2-digit",day:"2-digit"
-  }).format(new Date());
+  }).format(new Date(Date.now()-4*3600000));
 }
 
 function iraqParts(dateValue){
@@ -161,8 +162,8 @@ async function load(){
       const end=String(e.shift_end||"15:00:00").slice(0,5);
 
       return `<div class="row">
-        <b>${e.full_name||"—"}</b>
-        <span>${start} → ${end}</span>
+        <b>${esc(e.full_name||"—")}</b>
+        <span>${esc(start)} → ${esc(end)}</span>
         <span>${minsText(m)}</span>
         <span>${money(e.hourly_rate||0)}</span>
         <b class="gold">${money(p)}</b>
@@ -174,10 +175,10 @@ async function load(){
     pay.textContent=money(totalP);
     sub.textContent="التاريخ: "+date+" — توقيت العراق — يبدأ احتساب الأجر من بداية الدوام";
   }catch(e){
-    rows.innerHTML='<div class="empty">حدث خطأ في تحميل الرواتب: '+e.message+'</div>';
+    rows.innerHTML='<div class="empty">حدث خطأ في تحميل الرواتب: '+esc(e.message)+'</div>';
   }
 }
-date.value=iraqDate();load();
+date.value=iraqDate();sumerAuthReady.then(load).catch(console.error);
 setInterval(()=>{if(document.visibilityState!=="hidden")load()},5000);
 </script>
 </body></html>
