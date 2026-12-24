@@ -25,12 +25,18 @@ body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Aria
 .sumer-ui-icon{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.23em;flex-shrink:0;pointer-events:none}
 .ico .sumer-ui-icon,.icon .sumer-ui-icon{width:23px;height:23px;vertical-align:middle}
 </style>
+<style>
+/* Consistent visual typography and icons */
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif!important}
+button .sumer-ui-icon{width:1.15em;height:1.15em;margin-inline-end:.3em;vertical-align:-.2em}
+h1 .sumer-ui-icon,h2 .sumer-ui-icon,h3 .sumer-ui-icon{margin-inline-end:.25em;vertical-align:-.18em}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-<div><div class="brand">𒀭 مطعم سومر</div><h1 style="margin:8px 0 4px">الرواتب والأجور</h1><div class="muted">حساب مستحقات الموظفين حسب ساعات العمل الفعلية — الدينار العراقي</div></div>
-<div class="controls"><input id="date" class="control" type="date"><button class="btn" onclick="load()">تحديث</button><button class="btn" onclick="window.print()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H3V9h18v8h-4"/><rect x="7" y="14" width="10" height="7"/></svg> طباعة / PDF</button></div>
+<div><div class="brand">𒀭 مطعم سومر</div><h1 style="margin:8px 0 4px"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 10h-6a2 2 0 0 0 0 4h6"/></svg> الرواتب والأجور</h1><div class="muted">حساب مستحقات الموظفين حسب ساعات العمل الفعلية — الدينار العراقي</div></div>
+<div class="controls"><input id="date" class="control" type="date"><button class="btn" onclick="load()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 3M19 15a8 8 0 0 1-13 4l-2-3"/></svg> تحديث</button><button class="btn" onclick="window.print()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H3V9h18v8h-4"/><rect x="7" y="14" width="10" height="7"/></svg> طباعة / PDF</button></div>
 </header>
 
 <section class="cards">
