@@ -81,7 +81,7 @@ function iraqDate(date=new Date()){
 function workDateNowIraq(){
   const p=iraqParts();
   if(+p.hour<4){
-    const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day-1)); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10);
+    const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day)); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10);
   }
   return `${p.year}-${p.month}-${p.day}`;
 }
@@ -180,8 +180,8 @@ function printReport(){
   window.print();
 }
 
-date.value=iraqDate();
-load();
+date.value=workDateNowIraq();
+sumerAuthReady.then(load).catch(console.error);
 setInterval(()=>{if(document.visibilityState!=="hidden")render();},1000);
 setInterval(()=>{if(document.visibilityState!=="hidden")load();},5000);
 </script>
