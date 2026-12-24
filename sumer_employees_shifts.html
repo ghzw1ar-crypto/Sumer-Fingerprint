@@ -64,12 +64,18 @@ body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Aria
 .sumer-ui-icon{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.23em;flex-shrink:0;pointer-events:none}
 .ico .sumer-ui-icon,.icon .sumer-ui-icon{width:23px;height:23px;vertical-align:middle}
 </style>
+<style>
+/* Consistent visual typography and icons */
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif!important}
+button .sumer-ui-icon{width:1.15em;height:1.15em;margin-inline-end:.3em;vertical-align:-.2em}
+h1 .sumer-ui-icon,h2 .sumer-ui-icon,h3 .sumer-ui-icon{margin-inline-end:.25em;vertical-align:-.18em}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-<div><div class="brand">𒀭 مطعم سومر</div><h1 style="margin:8px 0">الموظفين والدوام</h1><div class="muted">تحديد ساعات الدوام والأجر لكل موظف بشكل مستقل</div></div>
-<button class="btn" onclick="openM()">＋ إضافة موظف</button>
+<div><div class="brand">𒀭 مطعم سومر</div><h1 style="margin:8px 0"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg> الموظفين والدوام</h1><div class="muted">تحديد ساعات الدوام والأجر لكل موظف بشكل مستقل</div></div>
+<button class="btn" onclick="openM()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> إضافة موظف</button>
 </header>
 
 <section class="cards">
@@ -95,7 +101,7 @@ body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Aria
 
 <div id="modal" class="modal">
 <div class="box">
-<h2 id="modalTitle">إضافة موظف</h2>
+<h2 id="modalTitle"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> إضافة موظف</h2>
 <div class="form">
 <div class="field"><label>اسم الموظف *</label><input id="name"></div>
 <div class="field"><label>الوظيفة *</label><input id="role"></div>
@@ -103,7 +109,7 @@ body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Aria
 <div class="field"><label>رقم البصمة بالجهاز</label>
 <div style="display:flex;gap:7px;align-items:stretch">
 <input id="fingerprint" inputmode="numeric" placeholder="مثال: 6" autocomplete="off" style="flex:1">
-<button id="unlockFingerprint" type="button" class="action" onclick="unlockFingerprint()" style="white-space:nowrap">تعديل</button>
+<button id="unlockFingerprint" type="button" class="action" onclick="unlockFingerprint()" style="white-space:nowrap"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg> تعديل</button>
 </div>
 <div id="fingerprintHelp" class="muted">User ID الموجود داخل جهاز البصمة.</div>
 </div>
@@ -113,7 +119,7 @@ body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Aria
 <div class="field full"><label>الإغلاق التلقائي</label><label class="check"><input id="auto" type="checkbox" checked> إذا لم يسجل الموظف خروجاً، يغلق النظام دوامه عند نهاية دوامه.</label></div>
 <div class="field full"><label>الحالة</label><select id="status"><option value="true">فعال</option><option value="false">غير فعال</option></select></div>
 </div>
-<div class="modal-actions"><button class="btn" onclick="save()">حفظ</button><button class="cancel" onclick="closeM()">إلغاء</button></div>
+<div class="modal-actions"><button class="btn" onclick="save()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg> حفظ</button><button class="cancel" onclick="closeM()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg> إلغاء</button></div>
 </div>
 </div>
 <div id="toast" class="toast"></div>
