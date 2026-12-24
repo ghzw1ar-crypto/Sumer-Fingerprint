@@ -116,9 +116,7 @@ function openPage(file){
 
 
 const SUPABASE_URL="https://glbugvsorxtzixgexdak.supabase.co",SUPABASE_KEY="sb_publishable_8iv3CIQ3MaQ6E9oPgK6N8A_KTYGp-V6",API=SUPABASE_URL+"/rest/v1/",HEAD={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY};
-function iraqDate(){
-  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Baghdad",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())
-}
+function iraqDate(){return dayKey(new Date())}
 function iraqParts(date=new Date()){
   return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Baghdad",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date).reduce((o,p)=>(o[p.type]=p.value,o),{})
 }
@@ -140,7 +138,7 @@ async function api(path){
   return d
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
-function dayKey(date){const p=iraqParts(date);return p.year+"-"+p.month+"-"+p.day}
+function dayKey(date){const p=iraqParts(new Date(date.getTime()-4*3600000));return p.year+"-"+p.month+"-"+p.day}
 async function loadDashboard(){
  try{
   const today=iraqDate(),from=new Date();from.setDate(from.getDate()-6);
@@ -174,7 +172,7 @@ async function loadDashboard(){
 }
 const rowsEl=document.getElementById("rows"),weeklyBars=document.getElementById("weeklyBars"),activity=document.getElementById("activity"),alertBox=document.getElementById("alertBox");
 function tick(){const d=new Date(),t=d.toLocaleTimeString("ar-IQ",{hour12:false,timeZone:"Asia/Baghdad"}),formatted=d.toLocaleDateString("ar-IQ",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"Asia/Baghdad"});clock.textContent=t;bigclock.textContent=t;date.textContent=formatted;bigdate.textContent=formatted}
-tick();setInterval(tick,1000);loadDashboard();setInterval(loadDashboard,60000);
+tick();setInterval(tick,1000);sumerAuthReady.then(()=>{loadDashboard();setInterval(loadDashboard,60000)}).catch(console.error);
 
 </script>
 
@@ -182,8 +180,8 @@ tick();setInterval(tick,1000);loadDashboard();setInterval(loadDashboard,60000);
 sumerAuthReady.then(({profile,permissions})=>{
   const names={attendance:'sumer_attendance_live.html',employees:'sumer_employees_shifts.html',reports:'sumer_attendance_reports.html',payroll:'sumer_payroll.html',settings:'sumer_settings.html',permissions:'sumer_permissions.html'};
   document.querySelectorAll('.sidebar button').forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/sumer_[^\'\"]+\.html/);if(m){const k=Object.keys(names).find(x=>names[x]===m[0]);if(k&&!permissions.has(k))b.style.display='none';}});
-  const u=document.querySelector('.user');if(u&&profile){u.innerHTML='<div class="avatar">'+((profile.full_name||'م')[0])+'</div><div><b>'+String(profile.full_name||'المستخدم').replace(/[<>]/g,'')+'</b><br><small style="color:#45d878">● '+(profile.role==='admin'?'مدير النظام':'مستخدم')+'</small></div>';}
-  const out=document.createElement('button');out.textContent='تسجيل خروج';out.style.cssText='position:fixed;left:12px;top:12px;z-index:300;background:#222b34;color:#fff;border:1px solid #394652;border-radius:9px;padding:8px 11px;font-family:inherit';out.onclick=async()=>{await sumerSupabase.auth.signOut();location.replace(SUMER_BASE_PATH+'sumer_login.html')};document.body.appendChild(out);
+  const u=document.querySelector('.user');if(u&&profile){u.innerHTML='<div class="avatar">'+esc((profile.full_name||'م')[0])+'</div><div><b>'+esc(profile.full_name||'المستخدم')+'</b><br><small style="color:#45d878">● '+(profile.role==='admin'?'مدير النظام':'مستخدم')+'</small></div>';}
+  const out=document.createElement('button');out.textContent='تسجيل خروج';out.style.cssText='position:fixed;left:12px;top:12px;z-index:300;background:#222b34;color:#fff;border:1px solid #394652;border-radius:9px;padding:8px 11px;font-family:inherit';out.onclick=async()=>{await sumerSignOut();location.replace('sumer_login.html')};document.body.appendChild(out);
 });
 </script>
 </body>
