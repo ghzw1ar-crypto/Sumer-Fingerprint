@@ -18,12 +18,19 @@
 @media(max-width:750px){.wrap{padding:14px}.top{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr 1fr}.controls{width:100%}.control,.btn{flex:1}.row,.head{min-width:850px}}
 @media print{body{background:#fff!important;color:#111!important}.controls{display:none}.card{background:#fff!important;color:#111!important;border:1px solid #ddd}.muted,.label,.head{color:#555!important}.gold,.green{color:#111!important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Presentation only */
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+.sumer-ui-icon{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.23em;flex-shrink:0;pointer-events:none}
+.ico .sumer-ui-icon,.icon .sumer-ui-icon{width:23px;height:23px;vertical-align:middle}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
 <div><div class="brand">𒀭 مطعم سومر</div><h1 style="margin:8px 0 4px">الرواتب والأجور</h1><div class="muted">حساب مستحقات الموظفين حسب ساعات العمل الفعلية — الدينار العراقي</div></div>
-<div class="controls"><input id="date" class="control" type="date"><button class="btn" onclick="load()">تحديث</button><button class="btn" onclick="window.print()">🖨️ طباعة / PDF</button></div>
+<div class="controls"><input id="date" class="control" type="date"><button class="btn" onclick="load()">تحديث</button><button class="btn" onclick="window.print()"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H3V9h18v8h-4"/><rect x="7" y="14" width="10" height="7"/></svg> طباعة / PDF</button></div>
 </header>
 
 <section class="cards">
