@@ -29,34 +29,41 @@ button{font:inherit;cursor:pointer}
 @media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.sidebar{width:220px}}
 @media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:12px;position:sticky;top:0;z-index:5}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;padding-top:10px}.nav button{white-space:nowrap;padding:10px}.user{display:none}.main{padding:16px}.grid{grid-template-columns:1fr 1fr}.side{grid-template-columns:1fr}.table{overflow:auto}.table-head,.row{min-width:650px}.top h1{font-size:19px}.clock{font-size:14px}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Presentation only */
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+.sumer-ui-icon{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.23em;flex-shrink:0;pointer-events:none}
+.ico .sumer-ui-icon,.icon .sumer-ui-icon{width:23px;height:23px;vertical-align:middle}
+</style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
   <div class="brand"><div class="logo">𒀭</div><div><b>مطعم سومر</b><span>إدارة الحضور والانصراف</span></div></div>
   <nav class="nav">
-    <button class="active" type="button" onclick="openPage('index.html')"><span class="ico">▦</span>لوحة التحكم</button>
-    <button type="button" onclick="openPage('sumer_attendance_live.html')"><span class="ico">⌁</span>تسجيل الحضور</button>
-    <button type="button" onclick="openPage('sumer_employees_shifts.html')"><span class="ico">♙</span>الموظفين</button>
-    <button type="button" onclick="openPage('sumer_attendance_reports.html')"><span class="ico">▥</span>التقارير</button>
-    <button type="button" onclick="openPage('sumer_payroll.html')"><span class="ico">▤</span>الرواتب والأجور</button>
-    <button type="button" onclick="openPage('sumer_settings.html')"><span class="ico">⚙</span>الإعدادات</button>
-    <button type="button" onclick="openPage('sumer_permissions.html')"><span class="ico">◈</span>الصلاحيات</button>
+    <button class="active" type="button" onclick="openPage('index.html')"><span class="ico"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>لوحة التحكم</button>
+    <button type="button" onclick="openPage('sumer_attendance_live.html')"><span class="ico"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0M7 16v-4a5 5 0 0 1 10 0v4M10 20v-8a2 2 0 0 1 4 0v8M4 16v2m16-2v2"/></svg></span>تسجيل الحضور</button>
+    <button type="button" onclick="openPage('sumer_employees_shifts.html')"><span class="ico"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></span>الموظفين</button>
+    <button type="button" onclick="openPage('sumer_attendance_reports.html')"><span class="ico"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg></span>التقارير</button>
+    <button type="button" onclick="openPage('sumer_payroll.html')"><span class="ico"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 10h-6a2 2 0 0 0 0 4h6"/></svg></span>الرواتب والأجور</button>
+    <button type="button" onclick="openPage('sumer_settings.html')"><span class="ico"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/></svg></span>الإعدادات</button>
+    <button type="button" onclick="openPage('sumer_permissions.html')"><span class="ico"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>الصلاحيات</button>
   </nav>
   <div class="user"><div class="avatar">م</div><div>المدير<br><small>● النظام يعمل</small></div></div>
 </aside>
 
 <main class="main">
   <header class="top">
-    <div><h1>مرحباً بك 👋</h1><p>لوحة إدارة حضور موظفي مطعم سومر</p></div>
+    <div><h1>مرحباً بك</h1><p>لوحة إدارة حضور موظفي مطعم سومر</p></div>
     <div><div id="clock" class="clock">--:--:--</div><div id="date" style="color:var(--muted);font-size:12px"></div></div>
   </header>
 
   <section class="grid">
-    <div class="card"><div class="stat"><div><div class="label">إجمالي الموظفين</div><div id="statTotal" class="num">0</div></div><div class="icon">👥</div></div></div>
-    <div class="card"><div class="stat"><div><div class="label">الحاضر اليوم</div><div id="statPresent" class="num">0</div><div id="statPct" class="green" style="font-size:11px;margin-top:5px">0% من الإجمالي</div></div><div class="icon">✓</div></div></div>
-    <div class="card"><div class="stat"><div><div class="label">ساعات العمل اليوم</div><div id="statHours" class="num">0</div><div class="gold" style="font-size:11px;margin-top:5px">ساعة</div></div><div class="icon">◷</div></div></div>
-    <div class="card"><div class="stat"><div><div class="label">الأجور المحسوبة اليوم</div><div id="statPay" class="num">0</div><div class="gold" style="font-size:11px;margin-top:5px">د.ع</div></div><div class="icon">د.ع</div></div></div>
+    <div class="card"><div class="stat"><div><div class="label">إجمالي الموظفين</div><div id="statTotal" class="num">0</div></div><div class="icon"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></div></div></div>
+    <div class="card"><div class="stat"><div><div class="label">الحاضر اليوم</div><div id="statPresent" class="num">0</div><div id="statPct" class="green" style="font-size:11px;margin-top:5px">0% من الإجمالي</div></div><div class="icon"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div></div></div>
+    <div class="card"><div class="stat"><div><div class="label">ساعات العمل اليوم</div><div id="statHours" class="num">0</div><div class="gold" style="font-size:11px;margin-top:5px">ساعة</div></div><div class="icon"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div></div>
+    <div class="card"><div class="stat"><div><div class="label">الأجور المحسوبة اليوم</div><div id="statPay" class="num">0</div><div class="gold" style="font-size:11px;margin-top:5px">د.ع</div></div><div class="icon"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 10h-6a2 2 0 0 0 0 4h6"/></svg></div></div></div>
   </section>
 
   <section class="content">
@@ -79,15 +86,15 @@ button{font:inherit;cursor:pointer}
       <div class="card">
         <h3>تسجيل بصمة</h3>
         <div class="actions">
-          <button class="in" onclick="openPage('sumer_attendance_live.html')">◉ &nbsp; دخول</button>
-          <button class="outbtn" onclick="openPage('sumer_attendance_live.html')">⇥ &nbsp; خروج</button>
+          <button class="in" onclick="openPage('sumer_attendance_live.html')"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v16h-6M3 12h12m-4-4 4 4-4 4"/></svg> &nbsp; دخول</button>
+          <button class="outbtn" onclick="openPage('sumer_attendance_live.html')"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6m0-8h11m-4-4 4 4-4 4"/></svg> &nbsp; خروج</button>
         </div>
       </div>
       <div class="card">
         <h3>آخر العمليات</h3>
         <div id="activity" class="activity"><div style="color:var(--muted);text-align:center">جاري تحميل العمليات...</div></div>
       </div>
-      <div id="alertBox" class="alert">🔔 <b>تنبيه</b><br>جاري حساب المتغيبين...</div>
+      <div id="alertBox" class="alert"><svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg> <b>تنبيه</b><br>جاري حساب المتغيبين...</div>
     </aside>
   </section>
 </main>
@@ -156,8 +163,8 @@ async function loadDashboard(){
   activity.innerHTML=rows.slice(0,4).map(x=>{const out=x.check_out,time=new Date(out||x.check_in).toLocaleTimeString("ar-IQ",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Baghdad"});return `<div class="act"><span>${esc(x.employees?.full_name||"—")}</span><span class="${out?"red":"green"}">${out?"خروج":"دخول"} ${time}</span></div>`}).join("")||'<div style="color:var(--muted);text-align:center">لا توجد عمليات اليوم</div>';
 
   const absent=active.filter(e=>!presentIds.has(e.id));
-  alertBox.innerHTML=absent.length?`🔔 <b>تنبيه</b><br>لديك <b>${absent.length} موظف</b> لم يقوموا بتسجيل الدخول اليوم.`:'✅ <b>ممتاز</b><br>جميع الموظفين الفعالين لديهم تسجيل حضور اليوم.';
- }catch(e){console.error("dashboard:",e);alertBox.innerHTML='⚠️ تعذر تحديث بيانات اللوحة حالياً.'}
+  alertBox.innerHTML=absent.length?`<svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg> <b>تنبيه</b><br>لديك <b>${absent.length} موظف</b> لم يقوموا بتسجيل الدخول اليوم.`:'<svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> <b>ممتاز</b><br>جميع الموظفين الفعالين لديهم تسجيل حضور اليوم.';
+ }catch(e){console.error("dashboard:",e);alertBox.innerHTML='<svg class="sumer-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20zM12 9v4m0 3v.1"/></svg> تعذر تحديث بيانات اللوحة حالياً.'}
 }
 const rowsEl=document.getElementById("rows"),weeklyBars=document.getElementById("weeklyBars"),activity=document.getElementById("activity"),alertBox=document.getElementById("alertBox");
 function tick(){const d=new Date(),t=d.toLocaleTimeString("ar-IQ",{hour12:false,timeZone:"Asia/Baghdad"}),formatted=d.toLocaleDateString("ar-IQ",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"Asia/Baghdad"});clock.textContent=t;bigclock.textContent=t;date.textContent=formatted;bigdate.textContent=formatted}
