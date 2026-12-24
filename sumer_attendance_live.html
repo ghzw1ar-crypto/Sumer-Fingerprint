@@ -91,6 +91,7 @@ function iraqParts(date=new Date()){
 function iraqDate(date=new Date()){
   const p=iraqParts(date); return `${p.year}-${p.month}-${p.day}`;
 }
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function fmtMoney(n){return Number(n||0).toLocaleString("ar-IQ")+" د.ع عراقي"}
 function fmtTime(v){
   return v?new Date(v).toLocaleTimeString("ar-IQ",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Baghdad"}):"—";
@@ -104,7 +105,7 @@ function hm(s, fallback){
   return [Number(raw[0])||0,Number(raw[1])||0,Number(raw[2])||0];
 }
 function addDaysISO(iso,days){
-  const d=new Date(iso+"T00:00:00"+IRAQ_OFFSET);
+  const d=new Date(iso+"T00:00:00Z");
   d.setUTCDate(d.getUTCDate()+days);
   return d.toISOString().slice(0,10);
 }
@@ -160,7 +161,7 @@ async function loadEmployees(){
   try{
     employees=await api("employees?select=id,employee_code,full_name,job_title,hourly_rate,daily_rate,is_active,shift_start,shift_end,auto_checkout&is_active=eq.true&order=full_name.asc");
     const el=document.getElementById("employee");
-    el.innerHTML=employees.length?employees.map(x=>`<option value="${x.id}">${x.full_name} — ${x.job_title||"موظف"} — ${x.employee_code}</option>`).join(""):"<option value=''>لا يوجد موظفون فعالون</option>";
+    el.innerHTML=employees.length?employees.map(x=>`<option value="${esc(x.id)}">${esc(x.full_name)} — ${esc(x.job_title||"موظف")} — ${esc(x.employee_code)}</option>`).join(""):"<option value=''>لا يوجد موظفون فعالون</option>";
     await closeFinishedShifts();
     if(employees.length) await refreshState();
     else {employeeBox.style.display="none";status.textContent="أضف موظفاً أولاً من صفحة الموظفين";}
@@ -248,7 +249,7 @@ async function loadLogs(){
   try{
     const rows=await api("attendance?select=*,employees(full_name)&order=created_at.desc&limit=8");
     logs.innerHTML=rows.map(x=>
-      `<div class="item"><span><b>${x.employees?.full_name||"—"}</b></span>
+      `<div class="item"><span><b>${esc(x.employees?.full_name||"—")}</b></span>
       <span>${fmtTime(x.check_in)}</span><span>${fmtTime(x.check_out)}</span>
       <span class="${x.check_out?"green":"gold"}">${x.check_out?fmtMinutes(x.worked_minutes):"مفتوح"}</span></div>`
     ).join("")||'<div class="muted">لا توجد عمليات بعد</div>';
